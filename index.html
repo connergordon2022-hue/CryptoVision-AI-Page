@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CryptoVision AI – Intelligent Crypto Trading</title>
+    <meta name="description" content="CryptoVision AI is a next-generation AI-powered crypto trading platform with real-time insights, risk-managed strategies, and premium trading tools." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+    <script src="./assets/js/trading.js" defer></script>
+  </head>
+  <body class="cv-body">
+    <div class="cv-page">
+      <header class="cv-header">
+        <div class="cv-container cv-header-inner">
+          <a href="index.html" class="cv-logo">
+            <span class="cv-logo-mark"></span>
+            <span class="cv-logo-text">CryptoVision<span>AI</span></span>
+          </a>
+          <nav class="cv-nav" aria-label="Primary">
+            <a href="index.html" class="cv-nav-link cv-nav-link--active">Home</a>
+            <a href="features.html" class="cv-nav-link">Features</a>
+            <a href="technology.html" class="cv-nav-link">Technology</a>
+            <a href="contact.html" class="cv-nav-link">Contact</a>
+          </nav>
+          <div class="cv-header-cta">
+            <button class="cv-btn cv-btn--ghost" type="button">Log in</button>
+            <a href="contact.html" class="cv-btn cv-btn--primary">Request Access</a>
+          </div>
+          <button class="cv-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="cv-hero">
+          <div class="cv-hero-bg"></div>
+          <div class="cv-container cv-hero-inner">
+            <div class="cv-hero-copy">
+              <span class="cv-eyebrow">AI-Powered Crypto Trading</span>
+              <h1>See the market before it moves.</h1>
+              <p>
+                CryptoVision AI blends deep learning, on-chain analytics, and real-time order book data
+                to surface high-conviction trading opportunities across the crypto market.
+              </p>
+              <div class="cv-hero-actions">
+                <a href="#trading" class="cv-btn cv-btn--primary">Launch Trading View</a>
+                <a href="features.html" class="cv-btn cv-btn--secondary">Explore Features</a>
+              </div>
+              <dl class="cv-hero-metrics" aria-label="Key platform metrics">
+                <div>
+                  <dt>150ms</dt>
+                  <dd>Signal latency across major venues</dd>
+                </div>
+                <div>
+                  <dt>+24/7</dt>
+                  <dd>Autonomous monitoring and alerts</dd>
+                </div>
+                <div>
+                  <dt>50+ assets</dt>
+                  <dd>Optimized multi-asset coverage</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="cv-hero-panel">
+              <div class="cv-hero-panel-header">
+                <span>AI Trading Snapshot</span>
+                <span class="cv-status-pill cv-status-pill--live">Live markets</span>
+              </div>
+              <div class="cv-hero-panel-body">
+                <div class="cv-ticker-strip" id="ticker-strip" aria-label="Live market strip"></div>
+                <div class="cv-hero-panel-grid">
+                  <div class="cv-hero-panel-card">
+                    <h3>Signal Bias</h3>
+                    <p class="cv-hero-panel-sub">Realtime directional model</p>
+                    <ul class="cv-signal-list">
+                      <li><span>BTC-USD</span><span class="cv-tag cv-tag--bullish">Bullish</span></li>
+                      <li><span>ETH-USD</span><span class="cv-tag cv-tag--neutral">Neutral</span></li>
+                      <li><span>SOL-USD</span><span class="cv-tag cv-tag--watch">On watch</span></li>
+                    </ul>
+                  </div>
+                  <div class="cv-hero-panel-card cv-hero-panel-card--accent">
+                    <h3>Risk Controls</h3>
+                    <p class="cv-hero-panel-sub">Dynamic guardrails</p>
+                    <ul class="cv-bullet-list">
+                      <li>Volatility-aware position sizing</li>
+                      <li>Per-venue and per-asset limits</li>
+                      <li>Automated circuit-breaker triggers</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-section cv-section--trading" id="trading">
+          <div class="cv-container cv-section-inner">
+            <header class="cv-section-header">
+              <div>
+                <h2>Live Trading Desk</h2>
+                <p>Monitor real-time prices for Bitcoin, Ethereum, and other majors with AI-optimized context.</p>
+              </div>
+              <div class="cv-section-header-meta">
+                <span class="cv-status-dot"></span>
+                <span id="trading-last-updated">Updated · --</span>
+              </div>
+            </header>
+
+            <div class="cv-trading-layout">
+              <div class="cv-trading-main">
+                <div class="cv-chart-grid">
+                  <article class="cv-chart-card">
+                    <header class="cv-chart-card-header">
+                      <div>
+                        <h3>BTC / USD</h3>
+                        <p class="cv-chart-sub">24h price action</p>
+                      </div>
+                      <div class="cv-chart-meta" id="btc-meta">
+                        <span class="cv-price">$--</span>
+                        <span class="cv-pct cv-pct--neutral">--%</span>
+                      </div>
+                    </header>
+                    <canvas id="btc-chart" height="180" aria-label="Bitcoin price chart" role="img"></canvas>
+                  </article>
+
+                  <article class="cv-chart-card">
+                    <header class="cv-chart-card-header">
+                      <div>
+                        <h3>ETH / USD</h3>
+                        <p class="cv-chart-sub">24h price action</p>
+                      </div>
+                      <div class="cv-chart-meta" id="eth-meta">
+                        <span class="cv-price">$--</span>
+                        <span class="cv-pct cv-pct--neutral">--%</span>
+                      </div>
+                    </header>
+                    <canvas id="eth-chart" height="180" aria-label="Ethereum price chart" role="img"></canvas>
+                  </article>
+                </div>
+
+                <section class="cv-table-section" aria-label="Market overview table">
+                  <header class="cv-table-header">
+                    <h3>Market overview</h3>
+                    <button class="cv-btn cv-btn--ghost cv-btn--sm" id="refresh-markets" type="button">Refresh</button>
+                  </header>
+                  <div class="cv-table-wrapper">
+                    <table class="cv-table" id="markets-table">
+                      <thead>
+                        <tr>
+                          <th>Asset</th>
+                          <th>Price</th>
+                          <th>24h Change</th>
+                          <th>24h Volume</th>
+                          <th>AI Bias</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cv-skeleton-row">
+                          <td colspan="5">Loading live markets · Connecting to liquidity venues · Calibrating signals</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="cv-trading-aside" aria-label="AI insight feed">
+                <div class="cv-aside-card">
+                  <h3>AI Insight Feed</h3>
+                  <ul class="cv-feed-list" id="ai-feed">
+                    <li>Streaming on-chain flows for BTC and ETH across major L1s.</li>
+                    <li>Detecting abnormal funding rate spikes across perpetual venues.</li>
+                    <li>Scanning options skew for signs of directional conviction.</li>
+                    <li>Monitoring cross-venue liquidity imbalances in real-time.</li>
+                  </ul>
+                </div>
+                <div class="cv-aside-card cv-aside-card--accent">
+                  <h3>Automation Guardrails</h3>
+                  <p>
+                    CryptoVision AI never exceeds your configured risk envelope. All trades are routed through
+                    a programmable policy engine with audit-ready logs.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-section" id="auto-trading" data-animate>
+          <div class="cv-container cv-section-inner cv-section-inner--split">
+            <div>
+              <h2>AI auto trading, with human-level guardrails.</h2>
+              <p>
+                Encode your playbook into CryptoVision AI and let the platform execute around the clock while
+                staying inside portfolio and venue limits you control.
+              </p>
+              <div class="cv-pill-row">
+                <span class="cv-pill">24/7 execution</span>
+                <span class="cv-pill">Policy-based controls</span>
+                <span class="cv-pill">Staged rollouts</span>
+              </div>
+            </div>
+            <div class="cv-grid">
+              <article class="cv-feature-card">
+                <h2>Playbook-driven automation</h2>
+                <p>
+                  Turn your discretionary playbook into programmable rules with entries, exits, and sizing
+                  logic that are easy to review and iterate on.
+                </p>
+                <ul class="cv-bullet-list">
+                  <li>Define strategies in human-readable parameters</li>
+                  <li>Move from paper trading to capital in controlled stages</li>
+                  <li>Lock changes behind approvals and change logs</li>
+                </ul>
+              </article>
+
+              <article class="cv-feature-card">
+                <h2>Risk-aware position engine</h2>
+                <p>
+                  A position sizing engine that understands volatility, liquidity, and your portfolio-level
+                  constraints before any order is sent.
+                </p>
+                <ul class="cv-bullet-list">
+                  <li>Size trades to venue depth and recent volatility</li>
+                  <li>Per-asset and portfolio drawdown guardrails</li>
+                  <li>Automatic de-risking when regimes change</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-section cv-section--alt">
+          <div class="cv-container cv-section-inner cv-section-inner--split">
+            <div>
+              <h2>Built for systematic crypto teams.</h2>
+              <p>
+                From discretionary traders to fully systematic funds, CryptoVision AI provides the tooling to
+                research, execute, and monitor strategies with institutional-grade reliability.
+              </p>
+              <div class="cv-pill-row">
+                <span class="cv-pill">Execution analytics</span>
+                <span class="cv-pill">Latency-optimized data</span>
+                <span class="cv-pill">Strategy backtesting</span>
+                <span class="cv-pill">Risk observability</span>
+              </div>
+            </div>
+            <div class="cv-stat-panel">
+              <div class="cv-stat">
+                <span class="cv-stat-label">Venues monitored</span>
+                <span class="cv-stat-value">30+</span>
+              </div>
+              <div class="cv-stat">
+                <span class="cv-stat-label">Signals / day</span>
+                <span class="cv-stat-value">250k+</span>
+              </div>
+              <div class="cv-stat">
+                <span class="cv-stat-label">Latency p95</span>
+                <span class="cv-stat-value">&lt; 200ms</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="cv-footer">
+        <div class="cv-container cv-footer-inner">
+          <div>
+            <div class="cv-logo cv-logo--muted">
+              <span class="cv-logo-mark"></span>
+              <span class="cv-logo-text">CryptoVision<span>AI</span></span>
+            </div>
+            <p class="cv-footer-copy">Advanced AI infrastructure for digital asset markets.</p>
+          </div>
+          <div class="cv-footer-links">
+            <a href="features.html">Features</a>
+            <a href="technology.html">Technology</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="cv-footer-meta">
+            <span>© <span id="cv-year"></span> CryptoVision AI. All rights reserved.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
